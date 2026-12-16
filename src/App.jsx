@@ -356,7 +356,7 @@ export default function App() {
   const logout = () => { setMoreOpen(false); setRole(null); };
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100dvh', bgcolor: '#F1F5F9' }}>
+    <Box sx={{ display: 'flex', height: '100dvh', overflow: 'hidden', bgcolor: '#F1F5F9' }}>
 
       {/* Desktop permanent sidebar */}
       {wide && (
@@ -369,7 +369,7 @@ export default function App() {
       )}
 
       {/* Main column */}
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
 
         {/* Top bar */}
         <AppBar position="sticky" elevation={0} color="inherit" sx={{
@@ -433,10 +433,10 @@ export default function App() {
         {/* Page content */}
         <Box component="main" sx={{
           flex: 1,
-          p: { xs: 1.5, sm: 2, md: 3 },
-          // keep the last item clear of the fixed bottom nav
-          ...(!wide && { pb: `calc(${NAV_H + 20}px + env(safe-area-inset-bottom,0px)) !important` }),
+          overflowY: 'auto',
           overflowX: 'clip',
+          p: { xs: 1.5, sm: 2, md: 3 },
+          ...(!wide && { pb: `calc(${NAV_H + 20}px + env(safe-area-inset-bottom,0px)) !important` }),
         }}>
           <Routes>
             {[...HRMS_NAV, ...RECRUIT_NAV].filter(([,,, r]) => r.includes(role)).map(([to]) => {

@@ -7,7 +7,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: #F1F5F9; font-family: 'Inter', sans-serif; }
 /* clip, not hidden: hidden makes #root a scroll container and breaks the sticky top bar */
-#root { overflow-x: clip; }
+#root { overflow-x: clip; height: 100%; }
+html, body { height: 100%; }
 
 /* ── Scrollbar ─────────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
